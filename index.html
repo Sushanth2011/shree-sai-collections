@@ -1,0 +1,678 @@
+<title>Shree Sai Collections</title>
+<meta name="claude:search" content="Website for Shree Sai Collections, a ladies' wear shop in Kumta, in English, Kannada, Hindi and Telugu. It shows kurtis and tops, blouse tailoring, machine embroidery, readymade blouses, jewellery sets and rental clothes, with photos from the shop. Bright pink, yellow and teal boutique page with a small chat helper named Nova that gives directions to the shop and answers common questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Yeseva+One&display=swap">
+<style>
+/* Layout: sticky name bar with language picker, sunny yellow hero with two embroidery photos, a row of colour tiles, one section per kind of clothing (every photo shown at its natural shape), a teal rental band, a find-the-shop block, and Nova, a chat helper pinned to the bottom-right corner. */
+:root{
+  --bg:#FFF7FB;
+  --surface:#FFE6F1;
+  --fg:#2B0B24;
+  --muted:#6A4560;
+  --line:#F2C8DC;
+  --accent:#C2185B;
+  --on-accent:#FFFFFF;
+  --hero-bg:#FFD23F;
+  --hero-fg:#2B0B24;
+  --hero-accent:#B0124F;
+  --gold:#A85F00;
+  --band-bg:#0B7A87;
+  --band-fg:#F2FDFE;
+  --band-gold:#FFD23F;
+  --t1:#C2185B;--t1-fg:#FFFFFF;
+  --t2:#0B7A87;--t2-fg:#FFFFFF;
+  --t3:#FFD23F;--t3-fg:#2B0B24;
+  --t4:#2E7D32;--t4-fg:#FFFFFF;
+  --t5:#FF9F1C;--t5-fg:#2B0B24;
+  --t6:#5B1A57;--t6-fg:#FFFFFF;
+  --font-display:"Yeseva One",Georgia,"Times New Roman",serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-kn:"Noto Sans Kannada","Nirmala UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B0A18;--surface:#2A1126;--fg:#FFF0F7;--muted:#D6AFC8;--line:#4A2342;
+    --accent:#FF5FA2;--on-accent:#2B0B24;
+    --hero-bg:#2E0C2A;--hero-fg:#FFF0F7;--hero-accent:#FFD23F;
+    --gold:#FFB84A;--band-bg:#0A5E69;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B0A18;--surface:#2A1126;--fg:#FFF0F7;--muted:#D6AFC8;--line:#4A2342;
+  --accent:#FF5FA2;--on-accent:#2B0B24;
+  --hero-bg:#2E0C2A;--hero-fg:#FFF0F7;--hero-accent:#FFD23F;
+  --gold:#FFB84A;--band-bg:#0A5E69;
+  color-scheme:dark;
+}
+/* Indian-script languages use one Noto family for both headings and text */
+html[lang="kn"]{--font-display:"Noto Sans Kannada","Nirmala UI",system-ui,sans-serif;--font-body:"Noto Sans Kannada","Nirmala UI",system-ui,sans-serif}
+html[lang="hi"]{--font-display:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;--font-body:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+html[lang="te"]{--font-display:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;--font-body:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif}
+html:not([lang="en"]) h1,html:not([lang="en"]) h2,html:not([lang="en"]) .brand b,html:not([lang="en"]) .tile,html:not([lang="en"]) .occasions li{font-weight:700}
+html:not([lang="en"]) h1,html:not([lang="en"]) h2{line-height:1.3}
+html:not([lang="en"]) body{line-height:1.75}
+html:not([lang="en"]) .eyebrow,html:not([lang="en"]) dt{letter-spacing:0;text-transform:none;font-size:.9rem}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--muted);max-width:60ch}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--bg);border-bottom:3px solid var(--accent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-family:var(--font-display);font-weight:400;font-size:1.25rem;color:var(--accent)}
+.brand span{font-family:var(--font-kn);font-size:.8rem;color:var(--muted)}
+.right{display:flex;align-items:center;gap:16px}
+.nav{display:flex;gap:16px;align-items:center;font-size:.92rem}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--fg)}
+.nav .btn{color:var(--on-accent)}
+.lang{min-height:44px;padding:6px 12px;border:2px solid var(--accent);border-radius:999px;background:var(--bg);color:var(--fg);font:inherit;font-size:.92rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;border:2px solid var(--accent);font-size:.95rem;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{filter:none;opacity:.8}
+@media (max-width:1040px){.nav a:not(.btn){display:none}}
+@media (max-width:600px){.nav{display:none}.brand b{font-size:1.1rem}}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);padding-block:clamp(32px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,56px);align-items:center}
+.hero .eyebrow{color:var(--hero-fg);opacity:.85}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--hero-accent)}
+.hero .lead{margin-top:18px;font-size:1.06rem;color:inherit;opacity:.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .btn{background:var(--hero-fg);color:var(--hero-bg);border-color:var(--hero-fg)}
+.hero .btn.ghost{background:transparent;color:var(--hero-fg)}
+.hero .num{margin-top:14px;font-weight:700}
+.hero-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:420px;justify-self:center;width:100%}
+.hero-art figure{margin:0;min-width:0}
+.hero-art figure:nth-child(2){margin-top:28px}
+.hero-art img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:4px solid var(--bg)}
+@media (max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-art{max-width:360px;justify-self:start}}
+
+/* colour tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{padding:18px 16px;text-decoration:none;font-family:var(--font-display);font-size:1.05rem;line-height:1.25;min-width:0}
+.tile small{display:block;font-family:var(--font-body);font-size:.8rem;opacity:.88;margin-top:4px}
+.t1{background:var(--t1);color:var(--t1-fg)}.t2{background:var(--t2);color:var(--t2-fg)}.t3{background:var(--t3);color:var(--t3-fg)}
+.t4{background:var(--t4);color:var(--t4-fg)}.t5{background:var(--t5);color:var(--t5-fg)}.t6{background:var(--t6);color:var(--t6-fg)}
+.tile:hover{filter:brightness(1.08)}
+
+/* sections: every photo keeps its natural shape */
+.section{padding-block:clamp(40px,7vw,80px)}
+.section.alt{background:var(--surface)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.split .copy{display:flex;flex-direction:column;gap:16px;min-width:0}
+.split.flip .media{order:2}
+.media img{width:100%;border-radius:6px}
+.ticks{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ticks li{padding-left:22px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.split.flip .media{order:0}}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:center}
+.gallery figure{margin:0;min-width:0}
+.gallery img{width:100%;border-radius:6px}
+.gallery .tall img{aspect-ratio:4/5;object-fit:cover}
+figcaption{margin-top:8px;font-size:.88rem;color:var(--muted)}
+@media (max-width:700px){.gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gallery .wide{grid-column:1 / -1}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pair img{width:100%;border-radius:6px}
+@media (max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.wideimg{width:100%;border-radius:6px}
+
+/* rental band */
+.band{background:var(--band-bg);color:var(--band-fg);padding-block:clamp(44px,8vw,88px)}
+.band .eyebrow{color:var(--band-gold)}
+.band-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,56px);align-items:start}
+.band h2{margin-top:12px}
+.band p{margin-top:16px;max-width:56ch;opacity:.95}
+.occasions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.occasions li{padding:14px 0;border-bottom:1px solid rgba(242,253,254,.35);font-family:var(--font-display);font-size:1.2rem;color:var(--band-gold)}
+.occasions li:first-child{border-top:1px solid rgba(242,253,254,.35)}
+.band .small{font-size:.9rem;opacity:.88}
+@media (max-width:820px){.band-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* find the shop */
+.find-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,56px);align-items:center}
+.find-grid img{width:100%;border-radius:6px;border:4px solid var(--accent)}
+.find-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+dl{margin:0;display:grid;gap:16px}
+dt{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+dd{margin:4px 0 0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions .btn.ghost{color:var(--fg)}
+@media (max-width:820px){.find-grid{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:96px;color:var(--muted);font-size:.9rem}
+
+/* Nova helper */
+.nova-fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 8px;border:0;border-radius:999px;background:var(--t2);color:var(--t2-fg);font:700 .95rem var(--font-body);cursor:pointer;box-shadow:0 6px 20px rgba(43,11,36,.35)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--t3);color:var(--t3-fg);display:grid;place-items:center;font-family:var(--font-display);font-size:1.1rem;flex:none}
+.nova-panel{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:40;width:min(380px,calc(100vw - 32px - env(safe-area-inset-right,0px) - env(safe-area-inset-left,0px)));max-height:min(72vh,580px);display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border:2px solid var(--t2);border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(43,11,36,.4)}
+.nova-panel[hidden]{display:none}
+.nova-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--t2);color:var(--t2-fg)}
+.nova-head div{flex:1;min-width:0;line-height:1.25}
+.nova-head small{display:block;opacity:.92;font-size:.78rem}
+.nova-close{background:transparent;border:0;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.nova-log{flex:1;min-height:120px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:.93rem;overflow-wrap:anywhere}
+.msg.bot{background:var(--surface);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.me{background:var(--accent);color:var(--on-accent);align-self:flex-end;border-bottom-right-radius:3px}
+.msg .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:var(--t2);color:var(--t2-fg);font-weight:700;font-size:.85rem;text-decoration:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.quick button{min-height:36px;border:1.5px solid var(--t2);background:transparent;color:var(--fg);border-radius:999px;padding:5px 12px;font:500 .85rem var(--font-body);cursor:pointer}
+.quick button:hover{background:var(--t2);color:var(--t2-fg)}
+.nova-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.nova-form input{flex:1;min-width:0;min-height:44px;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.nova-form .btn{padding:8px 16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Shree Sai Collections</b><span lang="kn">ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್</span></a>
+    <div class="right">
+      <nav class="nav" aria-label="Sections">
+        <a href="#kurtis" data-i18n="n1">Kurtis</a>
+        <a href="#tailoring" data-i18n="n2">Tailoring</a>
+        <a href="#embroidery" data-i18n="n3">Embroidery</a>
+        <a href="#readymade" data-i18n="n4">Blouses</a>
+        <a href="#jewellery" data-i18n="n5">Jewellery</a>
+        <a href="#rental" data-i18n="n6">Rental</a>
+        <a class="btn" href="#find" data-i18n="nf">Find the shop</a>
+      </nav>
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="he">Ladies' wear shop in Kumta</span>
+        <h1 data-i18n="h1">Kurtis, blouses, jewellery and <em>rental outfits</em> in one bright shop</h1>
+        <p class="lead" data-i18n="hl">Shree Sai Collections sells kurtis and tops, stitches blouses to your measurements, embroiders necklines on machine, and rents outfits for weddings and functions.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/917899250324?text=Hello%20Shree%20Sai%20Collections" target="_blank" rel="noopener" data-i18n="hwa">WhatsApp us</a>
+          <a class="btn ghost" href="#find" data-i18n="hfind">Find the shop</a>
+        </div>
+        <p class="num" data-i18n="hnum">Phone and WhatsApp: 78992 50324</p>
+      </div>
+      <div class="hero-art">
+        <figure><img src="img/embroidery-pink.jpg" alt="Gold and pink leaf neckline embroidery on pink star-pattern fabric, held in an embroidery machine frame" width="1200" height="1500"></figure>
+        <figure><img src="img/embroidery-red.jpg" alt="Gold floral scalloped neckline embroidery on red fabric in an embroidery machine frame" width="715" height="894"></figure>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tiles" aria-label="What we offer">
+    <a class="tile t1" href="#kurtis"><span data-i18n="t1">Kurtis and tops</span><small data-i18n="t1s">Prints and plain colours</small></a>
+    <a class="tile t2" href="#tailoring"><span data-i18n="t2">Tailoring</span><small data-i18n="t2s">Blouse stitching</small></a>
+    <a class="tile t3" href="#embroidery"><span data-i18n="t3">Embroidery</span><small data-i18n="t3s">Machine neck designs</small></a>
+    <a class="tile t4" href="#readymade"><span data-i18n="t4">Readymade blouses</span><small data-i18n="t4s">Try them in the shop</small></a>
+    <a class="tile t5" href="#jewellery"><span data-i18n="t5">Jewellery</span><small data-i18n="t5s">Necklace sets</small></a>
+    <a class="tile t6" href="#rental"><span data-i18n="t6">Rental clothes</span><small data-i18n="t6s">For your function</small></a>
+  </nav>
+
+  <section class="section" id="kurtis">
+    <div class="wrap split flip">
+      <div class="media">
+        <img src="img/kurtis-rack.jpg" alt="Kurtis and tops hanging at the shop front: purple, yellow, teal, floral prints, pink prints and an embroidered cream piece" width="920" height="410" loading="lazy">
+      </div>
+      <div class="copy">
+        <span class="eyebrow" data-i18n="k_e">Kurtis and tops</span>
+        <h2 data-i18n="k_h">Colourful kurtis, hung out front for you to see</h2>
+        <p class="lead" data-i18n="k_l">Floral prints, bright plain colours and embroidered cream pieces. Walk past the rack, pick what you like, and try it in the shop.</p>
+        <ul class="ticks">
+          <li data-i18n="k1">Printed kurtis in pink and floral designs</li>
+          <li data-i18n="k2">Plain tops in purple, yellow and teal</li>
+          <li data-i18n="k3">New pieces come in often, so ask what is new</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="tailoring">
+    <div class="wrap split">
+      <div class="media">
+        <img src="img/tailoring-purple.jpg" alt="Back of a purple blouse with gold woven motifs, showing the lined neckline, hooks and tie cords" width="1400" height="949" loading="lazy">
+      </div>
+      <div class="copy">
+        <span class="eyebrow" data-i18n="tl_e">Tailoring</span>
+        <h2 data-i18n="tl_h">Blouse stitching with a clean finish</h2>
+        <p class="lead" data-i18n="tl_l">Bring your saree and your design idea. We cut and stitch the blouse to your measurements and finish the inside as carefully as the outside.</p>
+        <ul class="ticks">
+          <li data-i18n="tl1">Lined neckline</li>
+          <li data-i18n="tl2">Hook closing set neatly at the back</li>
+          <li data-i18n="tl3">Tie cords to go with the blouse</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="embroidery">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-i18n="em_e">Machine embroidery</span>
+        <h2 data-i18n="em_h">Neckline designs worked in gold and silk thread</h2>
+        <p class="lead" data-i18n="em_l">Floral borders, leaves, dots and scalloped edges, stitched on our embroidery machine in thread colours chosen to suit your fabric.</p>
+      </div>
+      <div class="gallery">
+        <figure class="tall">
+          <img src="img/embroidery-pink.jpg" alt="Gold and pink leaf border neckline embroidery on a pink star-pattern fabric" width="1200" height="1500" loading="lazy">
+          <figcaption data-i18n="c1">Leaf and dot border in gold and pink thread on star-pattern fabric</figcaption>
+        </figure>
+        <figure class="tall">
+          <img src="img/embroidery-red.jpg" alt="Gold and wine floral scalloped neckline embroidery on red fabric" width="715" height="894" loading="lazy">
+          <figcaption data-i18n="c2">Floral scalloped neckline in gold and wine thread on red</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="img/embroidery-cream.jpg" alt="Cream striped blouse with a red thread-work neckline and a pink saree beside it" width="1400" height="560" loading="lazy">
+          <figcaption data-i18n="c3">Red thread-work neckline on a cream striped blouse</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="readymade">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-i18n="rm_e">Readymade blouses</span>
+        <h2 data-i18n="rm_h">Try them in the shop</h2>
+        <p class="lead" data-i18n="rm_l">Teal, mustard, navy and parrot green, with woven borders and embroidered fronts. Come in, try a few and pick the one that goes with your saree.</p>
+      </div>
+      <img class="wideimg" src="img/readymade-rack.jpg" alt="Rack of readymade blouses in teal, magenta, mustard, navy and green, with woven borders and embroidery" width="1400" height="560" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section" id="jewellery">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-i18n="j_e">Jewellery</span>
+        <h2 data-i18n="j_h">Necklace sets to wear with your blouse</h2>
+        <p class="lead" data-i18n="j_l">Choker sets with matching earrings, in green beads and red beads with gold-colour stone work. Ask to see the full range in the shop.</p>
+      </div>
+      <div class="pair">
+        <img src="img/jewellery-green.jpg" alt="Green bead choker set with stone pendants and matching earrings in a display box" width="1200" height="640" loading="lazy">
+        <img src="img/jewellery-red.jpg" alt="Red bead and white stone choker set with matching earrings in a display box" width="1200" height="640" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rental">
+    <div class="wrap band-grid">
+      <div>
+        <span class="eyebrow" data-i18n="r_e">Rental clothes</span>
+        <h2 data-i18n="r_h">An outfit for the function, without buying it</h2>
+        <p data-i18n="r_p1">Rental clothes are available at Shree Sai Collections. Tell us the date and the occasion, and we will show you what is available.</p>
+        <p class="small" data-i18n="r_p2">Rates and availability depend on the piece. WhatsApp us or ask in the shop.</p>
+      </div>
+      <ul class="occasions" aria-label="Occasions">
+        <li data-i18n="o1">Weddings and receptions</li>
+        <li data-i18n="o2">Festivals and pujas</li>
+        <li data-i18n="o3">Family functions</li>
+        <li data-i18n="o4">Photo shoots</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="find">
+    <div class="wrap find-grid">
+      <img src="img/shopfront.jpg" alt="Shree Sai Collections shop front with kurtis hanging above the colourful shop banner" width="930" height="640" loading="lazy">
+      <div class="find-copy">
+        <span class="eyebrow" data-i18n="f_e">Find the shop</span>
+        <h2 data-i18n="f_h">Look for the colourful banner</h2>
+        <dl>
+          <div><dt data-i18n="f_addr_t">Address</dt><dd data-i18n="f_addr">Shree Sai Collections, Municipal Complex, Near Gibb Circle, Kumta</dd></div>
+          <div><dt data-i18n="f_ph_t">Phone and WhatsApp</dt><dd>78992 50324</dd></div>
+          <div><dt data-i18n="f_c_t">Contact</dt><dd data-i18n="f_c">Mahesh</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Municipal%20Complex%2C%20Gibb%20Circle%2C%20Kumta" target="_blank" rel="noopener" data-i18n="f_map">Open in Google Maps</a>
+          <a class="btn ghost" href="https://wa.me/917899250324?text=Hello%20Shree%20Sai%20Collections" target="_blank" rel="noopener" data-i18n="f_wa">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-i18n="foot">&copy; 2026 Shree Sai Collections, Municipal Complex, Near Gibb Circle, Kumta. Phone and WhatsApp 78992 50324.</div>
+</footer>
+
+<button class="nova-fab" id="novaBtn" type="button" aria-expanded="false" aria-controls="novaPanel"><span class="avatar" aria-hidden="true">N</span><span id="novaBtnText">Ask Nova</span></button>
+<section class="nova-panel" id="novaPanel" role="dialog" aria-label="Nova, shop guide" hidden>
+  <div class="nova-head">
+    <span class="avatar" aria-hidden="true">N</span>
+    <div><strong>Nova</strong><small id="novaSub">Shop guide for Shree Sai Collections</small></div>
+    <button class="nova-close" id="novaClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="nova-log" id="novaLog" aria-live="polite"></div>
+  <div class="quick" id="novaQuick"></div>
+  <form class="nova-form" id="novaForm" autocomplete="off">
+    <input id="novaInput" type="text" maxlength="120" aria-label="Ask Nova a question">
+    <button class="btn" id="novaSend" type="submit">Send</button>
+  </form>
+</section>
+
+<script>
+(function () {
+  var MAP = "https://www.google.com/maps/search/?api=1&query=Municipal%20Complex%2C%20Gibb%20Circle%2C%20Kumta";
+  var WA = "https://wa.me/917899250324?text=Hello%20Shree%20Sai%20Collections";
+  var TEL = "tel:+917899250324";
+
+  /* ---------- page text: English is read from the page itself ---------- */
+  var UI = {
+    kn: {
+      n1:"ಕುರ್ತಿ", n2:"ಹೊಲಿಗೆ", n3:"ಕಸೂತಿ", n4:"ಬ್ಲೌಸ್", n5:"ಆಭರಣ", n6:"ಬಾಡಿಗೆ", nf:"ಅಂಗಡಿ ಹುಡುಕಿ",
+      he:"ಕುಮಟಾದ ಮಹಿಳೆಯರ ಉಡುಪಿನ ಅಂಗಡಿ",
+      h1:"ಕುರ್ತಿ, ಬ್ಲೌಸ್, ಆಭರಣ ಮತ್ತು <em>ಬಾಡಿಗೆ ಉಡುಪುಗಳು</em> ಒಂದೇ ಬಣ್ಣದ ಅಂಗಡಿಯಲ್ಲಿ",
+      hl:"ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್‌ನಲ್ಲಿ ಕುರ್ತಿ ಮತ್ತು ಟಾಪ್‌ಗಳು ಸಿಗುತ್ತವೆ, ನಿಮ್ಮ ಅಳತೆಗೆ ಬ್ಲೌಸ್ ಹೊಲಿಯುತ್ತೇವೆ, ಯಂತ್ರದಲ್ಲಿ ಕಂಠದ ಕಸೂತಿ ಮಾಡುತ್ತೇವೆ, ಮದುವೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಉಡುಪುಗಳನ್ನು ಬಾಡಿಗೆಗೆ ನೀಡುತ್ತೇವೆ.",
+      hwa:"ವಾಟ್ಸಾಪ್ ಮಾಡಿ", hfind:"ಅಂಗಡಿ ಹುಡುಕಿ", hnum:"ಫೋನ್ ಮತ್ತು ವಾಟ್ಸಾಪ್: 78992 50324",
+      t1:"ಕುರ್ತಿ ಮತ್ತು ಟಾಪ್‌ಗಳು", t1s:"ಪ್ರಿಂಟ್ ಮತ್ತು ಸಾದಾ ಬಣ್ಣಗಳು",
+      t2:"ಹೊಲಿಗೆ", t2s:"ಬ್ಲೌಸ್ ಹೊಲಿಗೆ",
+      t3:"ಕಸೂತಿ", t3s:"ಯಂತ್ರದ ಕಂಠ ವಿನ್ಯಾಸ",
+      t4:"ರೆಡಿಮೇಡ್ ಬ್ಲೌಸ್", t4s:"ಅಂಗಡಿಯಲ್ಲೇ ಟ್ರೈ ಮಾಡಿ",
+      t5:"ಆಭರಣ", t5s:"ನೆಕ್ಲೆಸ್ ಸೆಟ್‌ಗಳು",
+      t6:"ಬಾಡಿಗೆ ಉಡುಪುಗಳು", t6s:"ನಿಮ್ಮ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ",
+      k_e:"ಕುರ್ತಿ ಮತ್ತು ಟಾಪ್‌ಗಳು", k_h:"ಅಂಗಡಿಯ ಮುಂದೆ ನೇತಾಡುವ ಬಣ್ಣಬಣ್ಣದ ಕುರ್ತಿಗಳು",
+      k_l:"ಹೂವಿನ ಪ್ರಿಂಟ್‌ಗಳು, ಗಾಢ ಸಾದಾ ಬಣ್ಣಗಳು ಮತ್ತು ಕಸೂತಿಯ ಕ್ರೀಮ್ ಉಡುಪುಗಳು. ರ್‍ಯಾಕ್ ನೋಡಿ, ಇಷ್ಟವಾದದ್ದನ್ನು ಅಂಗಡಿಯಲ್ಲೇ ಟ್ರೈ ಮಾಡಿ.",
+      k1:"ಗುಲಾಬಿ ಮತ್ತು ಹೂವಿನ ವಿನ್ಯಾಸದ ಪ್ರಿಂಟ್ ಕುರ್ತಿಗಳು", k2:"ನೇರಳೆ, ಹಳದಿ ಮತ್ತು ಟೀಲ್ ಬಣ್ಣದ ಸಾದಾ ಟಾಪ್‌ಗಳು", k3:"ಹೊಸ ಉಡುಪುಗಳು ಆಗಾಗ ಬರುತ್ತವೆ, ಹೊಸದೇನಿದೆ ಎಂದು ಕೇಳಿ",
+      tl_e:"ಹೊಲಿಗೆ", tl_h:"ಅಚ್ಚುಕಟ್ಟಾದ ಬ್ಲೌಸ್ ಹೊಲಿಗೆ",
+      tl_l:"ನಿಮ್ಮ ಸೀರೆ ಮತ್ತು ವಿನ್ಯಾಸದ ಕಲ್ಪನೆ ತನ್ನಿ. ನಿಮ್ಮ ಅಳತೆಗೆ ತಕ್ಕಂತೆ ಬ್ಲೌಸ್ ಕತ್ತರಿಸಿ ಹೊಲಿಯುತ್ತೇವೆ; ಒಳಭಾಗವನ್ನೂ ಹೊರಭಾಗದಷ್ಟೇ ಜಾಗರೂಕತೆಯಿಂದ ಮುಗಿಸುತ್ತೇವೆ.",
+      tl1:"ಲೈನಿಂಗ್ ಇರುವ ಕತ್ತಿನ ಭಾಗ", tl2:"ಹಿಂಭಾಗದಲ್ಲಿ ಅಚ್ಚುಕಟ್ಟಾದ ಹುಕ್ ಜೋಡಣೆ", tl3:"ಬ್ಲೌಸ್‌ಗೆ ಹೊಂದುವ ಕಟ್ಟುವ ದಾರಗಳು",
+      em_e:"ಯಂತ್ರದ ಕಸೂತಿ", em_h:"ಚಿನ್ನ ಮತ್ತು ರೇಷ್ಮೆ ದಾರದಲ್ಲಿ ಕಂಠದ ವಿನ್ಯಾಸಗಳು",
+      em_l:"ಹೂವಿನ ಅಂಚುಗಳು, ಎಲೆಗಳು, ಚುಕ್ಕೆಗಳು ಮತ್ತು ಅಲೆಯಾಕಾರದ ಅಂಚುಗಳನ್ನು ನಮ್ಮ ಕಸೂತಿ ಯಂತ್ರದಲ್ಲಿ, ನಿಮ್ಮ ಬಟ್ಟೆಗೆ ಹೊಂದುವ ದಾರದ ಬಣ್ಣಗಳಲ್ಲಿ ಹೊಲಿಯುತ್ತೇವೆ.",
+      c1:"ನಕ್ಷತ್ರ ವಿನ್ಯಾಸದ ಬಟ್ಟೆಯ ಮೇಲೆ ಚಿನ್ನ ಮತ್ತು ಗುಲಾಬಿ ದಾರದ ಎಲೆ ಮತ್ತು ಚುಕ್ಕೆ ಅಂಚು",
+      c2:"ಕೆಂಪು ಬಟ್ಟೆಯ ಮೇಲೆ ಚಿನ್ನ ಮತ್ತು ಕಡುಗೆಂಪು ದಾರದ ಹೂವಿನ ಕಂಠ ವಿನ್ಯಾಸ",
+      c3:"ಕ್ರೀಮ್ ಪಟ್ಟಿಯ ಬ್ಲೌಸ್‌ನ ಮೇಲೆ ಕೆಂಪು ದಾರದ ಕಸೂತಿ ಕಂಠ",
+      rm_e:"ರೆಡಿಮೇಡ್ ಬ್ಲೌಸ್", rm_h:"ಅಂಗಡಿಯಲ್ಲೇ ಟ್ರೈ ಮಾಡಿ",
+      rm_l:"ಟೀಲ್, ಸಾಸಿವೆ ಹಳದಿ, ನೇವಿ ಮತ್ತು ಗಿಳಿ ಹಸಿರು ಬಣ್ಣಗಳಲ್ಲಿ, ನೇಯ್ದ ಅಂಚು ಮತ್ತು ಕಸೂತಿಯೊಂದಿಗೆ. ಬನ್ನಿ, ಕೆಲವನ್ನು ಟ್ರೈ ಮಾಡಿ, ನಿಮ್ಮ ಸೀರೆಗೆ ಹೊಂದುವುದನ್ನು ಆರಿಸಿ.",
+      j_e:"ಆಭರಣ", j_h:"ನಿಮ್ಮ ಬ್ಲೌಸ್‌ಗೆ ಹೊಂದುವ ನೆಕ್ಲೆಸ್ ಸೆಟ್‌ಗಳು",
+      j_l:"ಹಸಿರು ಮತ್ತು ಕೆಂಪು ಮಣಿಗಳ ಹಾಗೂ ಕಲ್ಲಿನ ಕೆಲಸದ ಚೋಕರ್ ಸೆಟ್‌ಗಳು, ಹೊಂದುವ ಕಿವಿಯೋಲೆಗಳೊಂದಿಗೆ. ಎಲ್ಲಾ ಸಂಗ್ರಹವನ್ನು ಅಂಗಡಿಯಲ್ಲಿ ನೋಡಲು ಕೇಳಿ.",
+      r_e:"ಬಾಡಿಗೆ ಉಡುಪುಗಳು", r_h:"ಖರೀದಿಸದೆ ನಿಮ್ಮ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಒಂದು ಉಡುಪು",
+      r_p1:"ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್‌ನಲ್ಲಿ ಬಾಡಿಗೆ ಉಡುಪುಗಳು ಲಭ್ಯ. ದಿನಾಂಕ ಮತ್ತು ಕಾರ್ಯಕ್ರಮ ಹೇಳಿ, ಏನೇನು ಲಭ್ಯವಿದೆ ಎಂದು ತೋರಿಸುತ್ತೇವೆ.",
+      r_p2:"ದರ ಮತ್ತು ಲಭ್ಯತೆ ಉಡುಪಿನ ಮೇಲೆ ಅವಲಂಬಿತ. ವಾಟ್ಸಾಪ್ ಮಾಡಿ ಅಥವಾ ಅಂಗಡಿಯಲ್ಲಿ ಕೇಳಿ.",
+      o1:"ಮದುವೆ ಮತ್ತು ಆರತಕ್ಷತೆ", o2:"ಹಬ್ಬ ಮತ್ತು ಪೂಜೆ", o3:"ಕುಟುಂಬ ಕಾರ್ಯಕ್ರಮಗಳು", o4:"ಫೋಟೋ ಶೂಟ್",
+      f_e:"ಅಂಗಡಿ ಹುಡುಕಿ", f_h:"ಬಣ್ಣಬಣ್ಣದ ಬ್ಯಾನರ್ ನೋಡಿ",
+      f_addr_t:"ವಿಳಾಸ", f_addr:"ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್, ಮುನ್ಸಿಪಲ್ ಕಾಂಪ್ಲೆಕ್ಸ್, ಗಿಬ್ ಸರ್ಕಲ್ ಹತ್ತಿರ, ಕುಮಟಾ",
+      f_ph_t:"ಫೋನ್ ಮತ್ತು ವಾಟ್ಸಾಪ್", f_c_t:"ಸಂಪರ್ಕ", f_c:"ಮಹೇಶ್",
+      f_map:"Google Maps‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", f_wa:"ವಾಟ್ಸಾಪ್ ಮಾಡಿ",
+      foot:"© 2026 ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್, ಮುನ್ಸಿಪಲ್ ಕಾಂಪ್ಲೆಕ್ಸ್, ಗಿಬ್ ಸರ್ಕಲ್ ಹತ್ತಿರ, ಕುಮಟಾ. ಫೋನ್ ಮತ್ತು ವಾಟ್ಸಾಪ್ 78992 50324."
+    },
+    hi: {
+      n1:"कुर्ती", n2:"सिलाई", n3:"कढ़ाई", n4:"ब्लाउज", n5:"गहने", n6:"किराया", nf:"दुकान खोजें",
+      he:"कुमटा में महिलाओं के कपड़ों की दुकान",
+      h1:"कुर्ती, ब्लाउज, गहने और <em>किराये के कपड़े</em> एक ही रंग-बिरंगी दुकान में",
+      hl:"श्री साई कलेक्शन्स में कुर्ती और टॉप मिलते हैं, आपके नाप का ब्लाउज सिला जाता है, मशीन से गले की कढ़ाई होती है, और शादी व समारोह के लिए कपड़े किराये पर मिलते हैं।",
+      hwa:"WhatsApp करें", hfind:"दुकान खोजें", hnum:"फ़ोन और WhatsApp: 78992 50324",
+      t1:"कुर्ती और टॉप", t1s:"प्रिंट और सादे रंग",
+      t2:"सिलाई", t2s:"ब्लाउज सिलाई",
+      t3:"कढ़ाई", t3s:"मशीन से गले की डिज़ाइन",
+      t4:"रेडीमेड ब्लाउज", t4s:"दुकान में पहनकर देखें",
+      t5:"गहने", t5s:"नेकलेस सेट",
+      t6:"किराये के कपड़े", t6s:"आपके समारोह के लिए",
+      k_e:"कुर्ती और टॉप", k_h:"दुकान के बाहर टंगी रंग-बिरंगी कुर्तियाँ",
+      k_l:"फूलों के प्रिंट, गहरे सादे रंग और कढ़ाई वाले क्रीम कपड़े। रैक देखें, पसंद की चीज़ चुनें और दुकान में पहनकर देखें।",
+      k1:"गुलाबी और फूलों वाली प्रिंट कुर्तियाँ", k2:"बैंगनी, पीले और टील रंग के सादे टॉप", k3:"नए कपड़े अक्सर आते हैं, पूछें कि नया क्या आया है",
+      tl_e:"सिलाई", tl_h:"साफ़-सुथरी ब्लाउज सिलाई",
+      tl_l:"अपनी साड़ी और डिज़ाइन का आइडिया लाइए। हम आपके नाप से ब्लाउज काटकर सिलते हैं और अंदर की फिनिशिंग भी बाहर जितनी ही सफ़ाई से करते हैं।",
+      tl1:"अस्तर वाला गला", tl2:"पीछे सलीके से लगे हुक", tl3:"ब्लाउज से मेल खाती डोरी",
+      em_e:"मशीन कढ़ाई", em_h:"सुनहरे और रेशमी धागे में गले की डिज़ाइन",
+      em_l:"फूलों की बॉर्डर, पत्तियाँ, बिंदियाँ और स्कैलप किनारे, हमारी कढ़ाई मशीन पर, आपके कपड़े से मेल खाते धागे के रंगों में।",
+      c1:"तारों वाले कपड़े पर सुनहरे और गुलाबी धागे की पत्ती और बिंदी बॉर्डर",
+      c2:"लाल कपड़े पर सुनहरे और वाइन रंग के धागे की फूलों वाली गले की डिज़ाइन",
+      c3:"क्रीम धारीदार ब्लाउज पर लाल धागे की कढ़ाई वाला गला",
+      rm_e:"रेडीमेड ब्लाउज", rm_h:"दुकान में पहनकर देखें",
+      rm_l:"टील, सरसों, नेवी और तोता हरे रंग में, बुनी हुई बॉर्डर और कढ़ाई के साथ। आइए, कुछ पहनकर देखिए और अपनी साड़ी से मेल खाता चुनिए।",
+      j_e:"गहने", j_h:"आपके ब्लाउज के साथ पहनने के नेकलेस सेट",
+      j_l:"हरे और लाल मोतियों व नगों के काम वाले चोकर सेट, मैचिंग झुमकों के साथ। पूरा कलेक्शन देखने के लिए दुकान में पूछें।",
+      r_e:"किराये के कपड़े", r_h:"खरीदे बिना अपने समारोह के लिए एक पोशाक",
+      r_p1:"श्री साई कलेक्शन्स में किराये के कपड़े उपलब्ध हैं। तारीख और मौक़ा बताइए, हम दिखाएँगे कि क्या उपलब्ध है।",
+      r_p2:"किराया और उपलब्धता पोशाक पर निर्भर करती है। WhatsApp करें या दुकान में पूछें।",
+      o1:"शादी और रिसेप्शन", o2:"त्योहार और पूजा", o3:"पारिवारिक समारोह", o4:"फ़ोटो शूट",
+      f_e:"दुकान खोजें", f_h:"रंग-बिरंगा बैनर देखिए",
+      f_addr_t:"पता", f_addr:"श्री साई कलेक्शन्स, म्युनिसिपल कॉम्प्लेक्स, गिब सर्कल के पास, कुमटा",
+      f_ph_t:"फ़ोन और WhatsApp", f_c_t:"संपर्क", f_c:"महेश",
+      f_map:"Google Maps में खोलें", f_wa:"WhatsApp करें",
+      foot:"© 2026 श्री साई कलेक्शन्स, म्युनिसिपल कॉम्प्लेक्स, गिब सर्कल के पास, कुमटा। फ़ोन और WhatsApp 78992 50324।"
+    },
+    te: {
+      n1:"కుర్తీలు", n2:"కుట్టు", n3:"ఎంబ్రాయిడరీ", n4:"బ్లౌజ్", n5:"నగలు", n6:"అద్దె", nf:"షాప్ కనుగొనండి",
+      he:"కుమటాలో మహిళల దుస్తుల షాప్",
+      h1:"కుర్తీలు, బ్లౌజ్‌లు, నగలు మరియు <em>అద్దె దుస్తులు</em> ఒకే రంగురంగుల షాప్‌లో",
+      hl:"శ్రీ సాయి కలెక్షన్స్‌లో కుర్తీలు, టాప్‌లు దొరుకుతాయి, మీ కొలతలకు బ్లౌజ్ కుడతాం, మెషిన్‌తో మెడ డిజైన్లు ఎంబ్రాయిడరీ చేస్తాం, పెళ్లిళ్లకు, ఫంక్షన్లకు దుస్తులను అద్దెకు ఇస్తాం.",
+      hwa:"వాట్సాప్ చేయండి", hfind:"షాప్ కనుగొనండి", hnum:"ఫోన్ మరియు వాట్సాప్: 78992 50324",
+      t1:"కుర్తీలు, టాప్‌లు", t1s:"ప్రింట్లు, సాదా రంగులు",
+      t2:"కుట్టు", t2s:"బ్లౌజ్ కుట్టు",
+      t3:"ఎంబ్రాయిడరీ", t3s:"మెషిన్ మెడ డిజైన్లు",
+      t4:"రెడీమేడ్ బ్లౌజ్‌లు", t4s:"షాప్‌లోనే ట్రై చేయండి",
+      t5:"నగలు", t5s:"నెక్లెస్ సెట్లు",
+      t6:"అద్దె దుస్తులు", t6s:"మీ ఫంక్షన్ కోసం",
+      k_e:"కుర్తీలు, టాప్‌లు", k_h:"షాప్ ముందు వేలాడే రంగురంగుల కుర్తీలు",
+      k_l:"పూల ప్రింట్లు, ముదురు సాదా రంగులు, ఎంబ్రాయిడరీ ఉన్న క్రీమ్ దుస్తులు. ర్యాక్ చూడండి, నచ్చినది ఎంచుకుని షాప్‌లోనే ట్రై చేయండి.",
+      k1:"గులాబీ, పూల డిజైన్ ప్రింట్ కుర్తీలు", k2:"ఊదా, పసుపు, టీల్ రంగుల సాదా టాప్‌లు", k3:"కొత్త దుస్తులు తరచుగా వస్తాయి, కొత్తగా ఏమున్నాయో అడగండి",
+      tl_e:"కుట్టు", tl_h:"శుభ్రమైన ఫినిషింగ్‌తో బ్లౌజ్ కుట్టు",
+      tl_l:"మీ చీర, డిజైన్ ఆలోచనతో రండి. మీ కొలతలకు తగ్గట్టు బ్లౌజ్ కత్తిరించి కుడతాం, లోపలి వైపు కూడా బయటి వైపులాగే శ్రద్ధగా పూర్తి చేస్తాం.",
+      tl1:"లైనింగ్ ఉన్న మెడ భాగం", tl2:"వెనుక వైపు చక్కగా అమర్చిన హుక్స్", tl3:"బ్లౌజ్‌కు నప్పే కట్టుకునే దారాలు",
+      em_e:"మెషిన్ ఎంబ్రాయిడరీ", em_h:"బంగారు, పట్టు దారాలతో మెడ డిజైన్లు",
+      em_l:"పూల అంచులు, ఆకులు, చుక్కలు, అలల అంచులను మా ఎంబ్రాయిడరీ మెషిన్‌పై, మీ బట్టకు నప్పే దారం రంగుల్లో కుడతాం.",
+      c1:"నక్షత్రాల బట్టపై బంగారు, గులాబీ దారాల ఆకు, చుక్కల అంచు",
+      c2:"ఎరుపు బట్టపై బంగారు, వైన్ రంగు దారాల పూల మెడ డిజైన్",
+      c3:"క్రీమ్ చారల బ్లౌజ్‌పై ఎరుపు దారం ఎంబ్రాయిడరీ మెడ",
+      rm_e:"రెడీమేడ్ బ్లౌజ్‌లు", rm_h:"షాప్‌లోనే ట్రై చేయండి",
+      rm_l:"టీల్, ఆవపిండి పసుపు, నేవీ, చిలుక ఆకుపచ్చ రంగుల్లో, నేసిన అంచులు, ఎంబ్రాయిడరీతో. రండి, కొన్ని ట్రై చేసి మీ చీరకు నప్పేది ఎంచుకోండి.",
+      j_e:"నగలు", j_h:"మీ బ్లౌజ్‌తో ధరించే నెక్లెస్ సెట్లు",
+      j_l:"ఆకుపచ్చ, ఎరుపు పూసలు, రాళ్ల పనితో చోకర్ సెట్లు, జతగా చెవిపోగులతో. పూర్తి కలెక్షన్ చూడటానికి షాప్‌లో అడగండి.",
+      r_e:"అద్దె దుస్తులు", r_h:"కొనకుండానే మీ ఫంక్షన్‌కు ఒక దుస్తు",
+      r_p1:"శ్రీ సాయి కలెక్షన్స్‌లో అద్దె దుస్తులు అందుబాటులో ఉన్నాయి. తేదీ, సందర్భం చెప్పండి, ఏమేమి ఉన్నాయో చూపిస్తాం.",
+      r_p2:"అద్దె, లభ్యత దుస్తును బట్టి మారుతుంది. వాట్సాప్ చేయండి లేదా షాప్‌లో అడగండి.",
+      o1:"పెళ్లిళ్లు, రిసెప్షన్లు", o2:"పండుగలు, పూజలు", o3:"కుటుంబ వేడుకలు", o4:"ఫోటో షూట్లు",
+      f_e:"షాప్ కనుగొనండి", f_h:"రంగురంగుల బ్యానర్ చూడండి",
+      f_addr_t:"చిరునామా", f_addr:"శ్రీ సాయి కలెక్షన్స్, మున్సిపల్ కాంప్లెక్స్, గిబ్ సర్కిల్ దగ్గర, కుమటా",
+      f_ph_t:"ఫోన్ మరియు వాట్సాప్", f_c_t:"సంప్రదించండి", f_c:"మహేష్",
+      f_map:"Google Mapsలో తెరవండి", f_wa:"వాట్సాప్ చేయండి",
+      foot:"© 2026 శ్రీ సాయి కలెక్షన్స్, మున్సిపల్ కాంప్లెక్స్, గిబ్ సర్కిల్ దగ్గర, కుమటా. ఫోన్ మరియు వాట్సాప్ 78992 50324."
+    }
+  };
+
+  /* ---------- Nova's replies in each language ---------- */
+  var NOVA = {
+    en: {
+      btn:"Ask Nova", sub:"Shop guide for Shree Sai Collections", ph:"Ask about the shop", send:"Send", close:"Close",
+      greet:"Hi, I'm Nova. I can show you where Shree Sai Collections is and tell you what we sell. What would you like to know?",
+      q:{ where:"Where is the shop?", sell:"What do you sell?", tailor:"Blouse stitching", rent:"Rental clothes", contact:"Phone number" },
+      lk:{ map:"Open in Google Maps", wa:"WhatsApp us", waDesign:"Send a design on WhatsApp", waAsk:"Ask on WhatsApp", call:"Call 78992 50324" },
+      a:{
+        where:"Shree Sai Collections is in the Municipal Complex, near Gibb Circle, Kumta. Look for the colourful banner with kurtis hanging above it.",
+        sell:"We sell kurtis and tops, readymade blouses and jewellery sets. We also stitch blouses, embroider necklines on machine, and rent clothes for functions.",
+        tailor:"We stitch blouses to your measurements, with a lined neckline, hooks and tie cords. Machine embroidery neck designs in gold and silk thread are available too. Bring your saree and design idea.",
+        rent:"Rental clothes are available for weddings, festivals and family functions. Tell us the date and occasion and we will show what is available.",
+        jewel:"We have necklace sets with matching earrings, in green beads and red beads with stone work. Ask to see the full range in the shop.",
+        contact:"Phone and WhatsApp: 78992 50324. You can ask for Mahesh.",
+        price:"Prices depend on the piece and the design. Message us on WhatsApp with a photo of what you like and we will tell you.",
+        hours:"For opening hours, please call or WhatsApp 78992 50324 before you come.",
+        fallback:"I can help with where the shop is, what we sell, tailoring, rental clothes and how to contact us. Tap one of the questions below."
+      }
+    },
+    kn: {
+      btn:"ನೋವಾ ಕೇಳಿ", sub:"ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್ ಅಂಗಡಿ ಮಾರ್ಗದರ್ಶಿ", ph:"ಅಂಗಡಿ ಬಗ್ಗೆ ಕೇಳಿ", send:"ಕಳುಹಿಸಿ", close:"ಮುಚ್ಚಿ",
+      greet:"ನಮಸ್ಕಾರ, ನಾನು ನೋವಾ. ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್ ಎಲ್ಲಿದೆ ಮತ್ತು ಏನೇನು ಸಿಗುತ್ತದೆ ಎಂದು ಹೇಳುತ್ತೇನೆ. ನಿಮಗೆ ಏನು ತಿಳಿಯಬೇಕು?",
+      q:{ where:"ಅಂಗಡಿ ಎಲ್ಲಿದೆ?", sell:"ಏನು ಮಾರುತ್ತೀರಿ?", tailor:"ಬ್ಲೌಸ್ ಹೊಲಿಗೆ", rent:"ಬಾಡಿಗೆ ಉಡುಪುಗಳು", contact:"ಫೋನ್ ನಂಬರ್" },
+      lk:{ map:"Google Maps‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", wa:"ವಾಟ್ಸಾಪ್ ಮಾಡಿ", waDesign:"ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿನ್ಯಾಸ ಕಳುಹಿಸಿ", waAsk:"ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ", call:"ಕರೆ ಮಾಡಿ 78992 50324" },
+      a:{
+        where:"ಶ್ರೀ ಸಾಯಿ ಕಲೆಕ್ಷನ್ಸ್ ಕುಮಟಾದ ಮುನ್ಸಿಪಲ್ ಕಾಂಪ್ಲೆಕ್ಸ್‌ನಲ್ಲಿ, ಗಿಬ್ ಸರ್ಕಲ್ ಹತ್ತಿರ ಇದೆ. ಮೇಲೆ ಕುರ್ತಿಗಳು ನೇತಾಡುವ ಬಣ್ಣಬಣ್ಣದ ಬ್ಯಾನರ್ ನೋಡಿ.",
+        sell:"ನಾವು ಕುರ್ತಿ, ಟಾಪ್, ರೆಡಿಮೇಡ್ ಬ್ಲೌಸ್ ಮತ್ತು ಆಭರಣ ಸೆಟ್‌ಗಳನ್ನು ಮಾರುತ್ತೇವೆ. ಬ್ಲೌಸ್ ಹೊಲಿಯುತ್ತೇವೆ, ಯಂತ್ರದಲ್ಲಿ ಕಂಠದ ಕಸೂತಿ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಉಡುಪುಗಳನ್ನು ಬಾಡಿಗೆಗೆ ನೀಡುತ್ತೇವೆ.",
+        tailor:"ನಿಮ್ಮ ಅಳತೆಗೆ ಬ್ಲೌಸ್ ಹೊಲಿಯುತ್ತೇವೆ, ಲೈನಿಂಗ್, ಹುಕ್ ಮತ್ತು ಕಟ್ಟುವ ದಾರಗಳೊಂದಿಗೆ. ಚಿನ್ನ ಮತ್ತು ರೇಷ್ಮೆ ದಾರದ ಯಂತ್ರ ಕಸೂತಿ ವಿನ್ಯಾಸಗಳೂ ಲಭ್ಯ. ಸೀರೆ ಮತ್ತು ವಿನ್ಯಾಸದ ಕಲ್ಪನೆ ತನ್ನಿ.",
+        rent:"ಮದುವೆ, ಹಬ್ಬ ಮತ್ತು ಕುಟುಂಬ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಬಾಡಿಗೆ ಉಡುಪುಗಳು ಲಭ್ಯ. ದಿನಾಂಕ ಮತ್ತು ಸಂದರ್ಭ ಹೇಳಿ, ಏನು ಲಭ್ಯವಿದೆ ಎಂದು ತೋರಿಸುತ್ತೇವೆ.",
+        jewel:"ಹಸಿರು ಮತ್ತು ಕೆಂಪು ಮಣಿಗಳ, ಕಲ್ಲಿನ ಕೆಲಸದ ನೆಕ್ಲೆಸ್ ಸೆಟ್‌ಗಳು, ಹೊಂದುವ ಕಿವಿಯೋಲೆಗಳೊಂದಿಗೆ ಇವೆ. ಎಲ್ಲಾ ಸಂಗ್ರಹವನ್ನು ಅಂಗಡಿಯಲ್ಲಿ ನೋಡಲು ಕೇಳಿ.",
+        contact:"ಫೋನ್ ಮತ್ತು ವಾಟ್ಸಾಪ್: 78992 50324. ಮಹೇಶ್ ಅವರನ್ನು ಕೇಳಬಹುದು.",
+        price:"ಬೆಲೆ ಉಡುಪು ಮತ್ತು ವಿನ್ಯಾಸವನ್ನು ಅವಲಂಬಿಸಿದೆ. ನಿಮಗೆ ಇಷ್ಟವಾದ ಫೋಟೋವನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಬೆಲೆ ತಿಳಿಸುತ್ತೇವೆ.",
+        hours:"ತೆರೆಯುವ ಸಮಯಕ್ಕಾಗಿ ಬರುವ ಮೊದಲು 78992 50324 ಗೆ ಕರೆ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಮಾಡಿ.",
+        fallback:"ಅಂಗಡಿ ಎಲ್ಲಿದೆ, ಏನು ಮಾರುತ್ತೇವೆ, ಹೊಲಿಗೆ, ಬಾಡಿಗೆ ಉಡುಪುಗಳು ಮತ್ತು ಸಂಪರ್ಕದ ಬಗ್ಗೆ ನಾನು ಹೇಳಬಲ್ಲೆ. ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಒತ್ತಿ."
+      }
+    },
+    hi: {
+      btn:"नोवा से पूछें", sub:"श्री साई कलेक्शन्स की दुकान गाइड", ph:"दुकान के बारे में पूछें", send:"भेजें", close:"बंद करें",
+      greet:"नमस्ते, मैं नोवा हूँ। मैं बता सकता हूँ कि श्री साई कलेक्शन्स कहाँ है और यहाँ क्या मिलता है। आप क्या जानना चाहेंगे?",
+      q:{ where:"दुकान कहाँ है?", sell:"आप क्या बेचते हैं?", tailor:"ब्लाउज सिलाई", rent:"किराये के कपड़े", contact:"फ़ोन नंबर" },
+      lk:{ map:"Google Maps में खोलें", wa:"WhatsApp करें", waDesign:"WhatsApp पर डिज़ाइन भेजें", waAsk:"WhatsApp पर पूछें", call:"कॉल करें 78992 50324" },
+      a:{
+        where:"श्री साई कलेक्शन्स कुमटा में म्युनिसिपल कॉम्प्लेक्स में, गिब सर्कल के पास है। ऊपर टंगी कुर्तियों वाला रंग-बिरंगा बैनर देखिए।",
+        sell:"हम कुर्ती, टॉप, रेडीमेड ब्लाउज और गहनों के सेट बेचते हैं। ब्लाउज सिलते हैं, मशीन से गले की कढ़ाई करते हैं और समारोहों के लिए कपड़े किराये पर देते हैं।",
+        tailor:"हम आपके नाप का ब्लाउज सिलते हैं, अस्तर, हुक और डोरी के साथ। सुनहरे और रेशमी धागे की मशीन कढ़ाई भी उपलब्ध है। अपनी साड़ी और डिज़ाइन का आइडिया लाइए।",
+        rent:"शादी, त्योहार और पारिवारिक समारोहों के लिए किराये के कपड़े उपलब्ध हैं। तारीख और मौक़ा बताइए, हम दिखाएँगे कि क्या उपलब्ध है।",
+        jewel:"हरे और लाल मोतियों व नगों के काम वाले नेकलेस सेट, मैचिंग झुमकों के साथ उपलब्ध हैं। पूरा कलेक्शन देखने के लिए दुकान में पूछें।",
+        contact:"फ़ोन और WhatsApp: 78992 50324। आप महेश जी से पूछ सकते हैं।",
+        price:"कीमत कपड़े और डिज़ाइन पर निर्भर करती है। आपको जो पसंद है उसकी फ़ोटो WhatsApp पर भेजिए, हम कीमत बता देंगे।",
+        hours:"दुकान के खुलने का समय जानने के लिए आने से पहले 78992 50324 पर कॉल या WhatsApp करें।",
+        fallback:"मैं दुकान कहाँ है, हम क्या बेचते हैं, सिलाई, किराये के कपड़े और संपर्क के बारे में बता सकता हूँ। नीचे दिए सवालों में से एक चुनिए।"
+      }
+    },
+    te: {
+      btn:"నోవాను అడగండి", sub:"శ్రీ సాయి కలెక్షన్స్ షాప్ గైడ్", ph:"షాప్ గురించి అడగండి", send:"పంపండి", close:"మూసివేయండి",
+      greet:"నమస్కారం, నేను నోవా. శ్రీ సాయి కలెక్షన్స్ ఎక్కడ ఉందో, ఏమేమి దొరుకుతాయో చెబుతాను. మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?",
+      q:{ where:"షాప్ ఎక్కడ ఉంది?", sell:"ఏమి అమ్ముతారు?", tailor:"బ్లౌజ్ కుట్టు", rent:"అద్దె దుస్తులు", contact:"ఫోన్ నంబర్" },
+      lk:{ map:"Google Mapsలో తెరవండి", wa:"వాట్సాప్ చేయండి", waDesign:"వాట్సాప్‌లో డిజైన్ పంపండి", waAsk:"వాట్సాప్‌లో అడగండి", call:"కాల్ చేయండి 78992 50324" },
+      a:{
+        where:"శ్రీ సాయి కలెక్షన్స్ కుమటాలో మున్సిపల్ కాంప్లెక్స్‌లో, గిబ్ సర్కిల్ దగ్గర ఉంది. పైన కుర్తీలు వేలాడే రంగురంగుల బ్యానర్ చూడండి.",
+        sell:"మా దగ్గర కుర్తీలు, టాప్‌లు, రెడీమేడ్ బ్లౌజ్‌లు, నగల సెట్లు దొరుకుతాయి. బ్లౌజ్ కుడతాం, మెషిన్‌తో మెడ ఎంబ్రాయిడరీ చేస్తాం, ఫంక్షన్లకు దుస్తులను అద్దెకు ఇస్తాం.",
+        tailor:"మీ కొలతలకు బ్లౌజ్ కుడతాం, లైనింగ్, హుక్స్, కట్టుకునే దారాలతో. బంగారు, పట్టు దారాలతో మెషిన్ ఎంబ్రాయిడరీ డిజైన్లు కూడా ఉన్నాయి. మీ చీర, డిజైన్ ఆలోచనతో రండి.",
+        rent:"పెళ్లిళ్లు, పండుగలు, కుటుంబ వేడుకలకు అద్దె దుస్తులు అందుబాటులో ఉన్నాయి. తేదీ, సందర్భం చెప్పండి, ఏమేమి ఉన్నాయో చూపిస్తాం.",
+        jewel:"ఆకుపచ్చ, ఎరుపు పూసలు, రాళ్ల పనితో నెక్లెస్ సెట్లు, జతగా చెవిపోగులతో ఉన్నాయి. పూర్తి కలెక్షన్ చూడటానికి షాప్‌లో అడగండి.",
+        contact:"ఫోన్ మరియు వాట్సాప్: 78992 50324. మహేష్ గారిని అడగవచ్చు.",
+        price:"ధర దుస్తును, డిజైన్‌ను బట్టి ఉంటుంది. మీకు నచ్చినదాని ఫోటోను వాట్సాప్‌లో పంపండి, ధర చెబుతాం.",
+        hours:"తెరిచే సమయాల కోసం రావడానికి ముందు 78992 50324కు కాల్ లేదా వాట్సాప్ చేయండి.",
+        fallback:"షాప్ ఎక్కడ ఉంది, ఏమి అమ్ముతాం, కుట్టు, అద్దె దుస్తులు, సంప్రదింపు గురించి నేను చెప్పగలను. కింది ప్రశ్నల్లో ఒకటి ఎంచుకోండి."
+      }
+    }
+  };
+  /* which words in any language point to which answer (checked in this order) */
+  var RULES = [
+    [/where|locat|address|find|map|direction|route|reach|kumta|gibb|circle|ಎಲ್ಲಿ|ವಿಳಾಸ|ಕುಮಟಾ|कहाँ|कहां|पता|कुमटा|ఎక్కడ|చిరునామా|కుమటా/i, "where"],
+    [/hour|timing|open|close|time|ಸಮಯ|समय|खुल|సమయం/i, "hours"],
+    [/price|rate|cost|how much|charge|ಬೆಲೆ|ದರ|कीमत|दाम|कितना|ధర|రేటు/i, "price"],
+    [/phone|call|whatsapp|number|contact|mahesh|talk|ಫೋನ್|ನಂಬರ್|ಮಹೇಶ್|फोन|नंबर|महेश|ఫోన్|నంబర్|మహేష్/i, "contact"],
+    [/rent|hire|ಬಾಡಿಗೆ|किराये|किराया|అద్దె/i, "rent"],
+    [/jewel|necklace|earring|choker|ಆಭರಣ|ನೆಕ್ಲೆಸ್|गहने|ज्वेलरी|नेकलेस|నగలు|ఆభరణ|నెక్లెస్/i, "jewel"],
+    [/stitch|tailor|blouse|embroider|design|measure|ಹೊಲಿ|ಬ್ಲೌಸ್|ಕಸೂತಿ|सिलाई|ब्लाउज|कढ़ाई|కుట్టు|బ్లౌజ్|ఎంబ్రాయిడరీ/i, "tailor"],
+    [/sell|cloth|kurti|kurta|top|dress|saree|wear|have|available|stock|ಕುರ್ತಿ|ಬಟ್ಟೆ|ಉಡುಪ|कुर्ती|कपड़े|कपडे|కుర్తీ|బట్టలు|దుస్తు/i, "sell"]
+  ];
+  var LINKS = {
+    where:[["map",MAP]], tailor:[["waDesign",WA]], rent:[["waAsk",WA]],
+    contact:[["wa",WA],["call",TEL]], price:[["wa",WA]], hours:[["wa",WA]]
+  };
+
+  /* ---------- apply a language ---------- */
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  Array.prototype.forEach.call(nodes, function (el) { EN[el.getAttribute("data-i18n")] = el.innerHTML; });
+  var sel = document.getElementById("lang");
+  var cur = "en";
+
+  var btn = document.getElementById("novaBtn"), btnText = document.getElementById("novaBtnText");
+  var panel = document.getElementById("novaPanel"), log = document.getElementById("novaLog");
+  var quick = document.getElementById("novaQuick"), form = document.getElementById("novaForm");
+  var input = document.getElementById("novaInput"), sendBtn = document.getElementById("novaSend");
+  var sub = document.getElementById("novaSub"), closeBtn = document.getElementById("novaClose");
+
+  function add(who, text, links) {
+    var m = document.createElement("div");
+    m.className = "msg " + who;
+    m.appendChild(document.createTextNode(text));
+    if (links && links.length) {
+      var box = document.createElement("div"); box.className = "links";
+      links.forEach(function (l) {
+        var a = document.createElement("a");
+        a.textContent = NOVA[cur].lk[l[0]]; a.href = l[1];
+        if (l[1].indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
+        box.appendChild(a);
+      });
+      m.appendChild(box);
+    }
+    log.appendChild(m);
+    log.scrollTop = log.scrollHeight;
+  }
+  function answer(key) { add("bot", NOVA[cur].a[key], LINKS[key]); }
+  function ask(label, key) { add("me", label); answer(key); }
+  function askText(q) {
+    var key = "fallback";
+    for (var i = 0; i < RULES.length; i++) { if (RULES[i][0].test(q)) { key = RULES[i][1]; break; } }
+    add("me", q); answer(key);
+  }
+  function buildNova() {
+    var n = NOVA[cur];
+    btnText.textContent = n.btn; sub.textContent = n.sub; input.placeholder = n.ph;
+    sendBtn.textContent = n.send; closeBtn.setAttribute("aria-label", n.close);
+    quick.textContent = ""; log.textContent = "";
+    ["where", "sell", "tailor", "rent", "contact"].forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = n.q[k];
+      b.addEventListener("click", function () { ask(n.q[k], k); });
+      quick.appendChild(b);
+    });
+    add("bot", n.greet);
+  }
+
+  function setLang(code, save) {
+    cur = NOVA[code] ? code : "en";
+    document.documentElement.lang = cur;
+    sel.value = cur;
+    Array.prototype.forEach.call(nodes, function (el) {
+      var k = el.getAttribute("data-i18n");
+      var t = cur === "en" ? EN[k] : (UI[cur] && UI[cur][k]);
+      el.innerHTML = (t === undefined) ? EN[k] : t;
+    });
+    buildNova();
+    if (save) { try { localStorage.setItem("ssc-lang", cur); } catch (e) {} }
+  }
+
+  var start = "en";
+  try { start = localStorage.getItem("ssc-lang") || ""; } catch (e) {}
+  if (!start) {
+    var nl = ((navigator.language || "en") + "").slice(0, 2).toLowerCase();
+    start = NOVA[nl] ? nl : "en";
+  }
+  sel.addEventListener("change", function () { setLang(sel.value, true); });
+  setLang(start, false);
+
+  /* ---------- Nova open / close ---------- */
+  function openPanel(open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { input.focus(); }
+  }
+  btn.addEventListener("click", function () { openPanel(panel.hidden); });
+  closeBtn.addEventListener("click", function () { openPanel(false); btn.focus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { openPanel(false); btn.focus(); } });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) return;
+    input.value = "";
+    askText(v);
+  });
+})();
+</script>
